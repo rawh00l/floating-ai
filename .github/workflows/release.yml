@@ -1,4 +1,4 @@
-name: Build and Release Windows Installer
+name: Build and Release Windows Installer & Chrome Extension
 
 on:
   push:
@@ -25,7 +25,7 @@ jobs:
       - name: Install build dependencies
         run: python -m pip install --upgrade pip -r requirements-dev.txt
 
-      - name: Generate app icon
+      - name: Generate app & extension icons
         run: python make_icon.py
 
       - name: Build FloatingGeminiAI bundle
@@ -40,15 +40,23 @@ jobs:
             --add-data "dist\FloatingGeminiAI;FloatingGeminiAI" `
             --name "FloatingGeminiAI_Setup" "installer.py"
 
-      - name: Upload installer artifact
+      - name: Package Chrome Extension Zip
+        run: |
+          Compress-Archive -Path "chrome-extension\*" -DestinationPath "dist\FloatingAI-ChromeExtension.zip" -Force
+
+      - name: Upload release artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: FloatingGeminiAI_Setup
-          path: dist/FloatingGeminiAI_Setup.exe
+          name: release-assets
+          path: |
+            dist/FloatingGeminiAI_Setup.exe
+            dist/FloatingAI-ChromeExtension.zip
 
       - name: Publish GitHub Release
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
-          files: dist/FloatingGeminiAI_Setup.exe
+          files: |
+            dist/FloatingGeminiAI_Setup.exe
+            dist/FloatingAI-ChromeExtension.zip
           generate_release_notes: true

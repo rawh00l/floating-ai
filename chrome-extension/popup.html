@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Floating AI Assistant</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="card">
+    <div class="hdr">
+      <span class="dot">●</span>
+      <span class="title">Floating AI</span>
+      <span class="badge">v1.1.0</span>
+    </div>
+
+    <button id="openOverlayBtn" class="btn btn-primary">
+      Open Floating Overlay (Alt+Shift+G)
+    </button>
+
+    <div class="field">
+      <label for="apiKey">Gemini API Key</label>
+      <div class="row">
+        <input id="apiKey" type="password" placeholder="Paste Gemini API key" />
+        <button id="saveKeyBtn" class="btn">Save</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="modelSelect">Model</label>
+      <select id="modelSelect">
+        <option value="auto">auto (latest compatible)</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label>Transparency: <span id="transPct">10%</span></label>
+      <input id="transSlider" type="range" min="0" max="100" value="10" />
+    </div>
+
+    <div id="status" class="status">Save key, then press Alt+Shift+G on any tab.</div>
+
+    <div class="footer">
+      <a
+        href="https://github.com/rawh00l/floating-ai/releases/latest/download/FloatingGeminiAI_Setup.exe"
+        target="_blank"
+        rel="noopener"
+      >
+        Download Windows Desktop .exe
+      </a>
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

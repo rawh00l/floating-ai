@@ -1,31 +1,86 @@
-# Floating AI (Windows)
+# Floating AI — Windows Desktop App & Chrome Extension
 
-A lightweight, always-on-top floating Windows AI assistant powered by the Google Gemini API — with **0–100% transparency**, **global shortcut (`Ctrl+Alt+G`)**, **single-click hide**, **drag-to-select screen area OCR**, **continuous auto-watch on page change**, and **one-click GitHub auto-updates**.
+[![Latest Release](https://img.shields.io/github/v/release/rawh00l/floating-ai?label=Download%20Latest&color=6366f1)](https://github.com/rawh00l/floating-ai/releases/latest)
+[![Platform](https://img.shields.io/badge/Platform-Windows%2010%2F11%20%7C%20Chrome%20MV3-blue)](#downloads)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-Built purely with **Python 3.11 standard library + Windows Win32 API** (zero Electron/Chromium bloat, zero external runtime dependencies).
+A lightweight, always-on-top floating AI assistant powered by the Gemini API — available both as a **standalone Windows `.exe` app** (works above every app & browser) and as a **Chrome / Edge / Brave Manifest V3 Extension** (works directly inside browser tabs).
 
 ---
 
-## Quick Auto-Download & Install (Windows)
+## Downloads
 
-### Option 1: Direct Installer Download (Recommended)
-Download the latest Windows installer directly from GitHub Releases:
+| Edition | Best For | Direct Download |
+| :--- | :--- | :--- |
+| **Windows Desktop App (`.exe`)** | System-wide floating window above all apps, `Ctrl+Alt+G` everywhere, continuous region **Auto-Watch OCR** | **[Download FloatingGeminiAI_Setup.exe](https://github.com/rawh00l/floating-ai/releases/latest/download/FloatingGeminiAI_Setup.exe)** |
+| **Chrome / Edge Extension (`.zip`)** | Instant floating Shadow DOM widget inside browser tabs (`Alt+Shift+G`), tab/area capture & page text reader | **[Download FloatingAI-ChromeExtension.zip](https://github.com/rawh00l/floating-ai/releases/latest/download/FloatingAI-ChromeExtension.zip)** |
 
-- **[Download FloatingGeminiAI_Setup.exe](https://github.com/rawh00l/floating-ai/releases/latest/download/FloatingGeminiAI_Setup.exe)**
-
-Double-click `FloatingGeminiAI_Setup.exe` and click **Install Now**. It installs to `%LOCALAPPDATA%\Programs\FloatingGeminiAI`, creates Desktop & Start Menu shortcuts, optionally enables Windows startup, and supports clean uninstall from **Windows Settings → Apps**.
-
-### Option 2: 1-Command PowerShell Auto-Downloader
-Open **PowerShell** and run:
+### 1-Command Auto-Download & Install (Windows `.exe`)
+Run this in **PowerShell** to automatically download and install the latest Windows `.exe`:
 
 ```powershell
 irm https://raw.githubusercontent.com/rawh00l/floating-ai/main/install.ps1 | iex
 ```
 
-This automatically downloads the latest `FloatingGeminiAI_Setup.exe` from GitHub Releases and launches the installer.
+---
 
-### Option 3: Run from Source (No Build Needed)
-Requires **Python 3.11+** on Windows:
+## Windows App vs Chrome Extension
+
+| Feature | Windows App (`.exe`) | Chrome Extension (MV3) |
+| :--- | :---: | :---: |
+| Always on top above browsers & all apps | ✅ (`HWND_TOPMOST`) | Inside active tab |
+| `0% – 100%` Transparency slider | ✅ | ✅ |
+| Global shortcut | `Ctrl+Alt+G` (system-wide) | `Alt+Shift+G` (browser) |
+| Single-click Hide + restore | ✅ (+ System Tray) | ✅ (`Hide` button) |
+| Drag-to-select Area OCR → Auto-Answer | ✅ | ✅ |
+| Continuous Auto-Watch on page change | ✅ (`OCRWorker` + `AnswerWorker`) | Manual `Area` / `Tab` / `Text` |
+| Auto-model discovery (`auto`) & fallback | ✅ | ✅ |
+| In-app GitHub auto-updater | ✅ | — |
+
+---
+
+## Quick Start Guide
+
+### A. Windows Desktop App (`FloatingGeminiAI_Setup.exe`)
+1. **[Download FloatingGeminiAI_Setup.exe](https://github.com/rawh00l/floating-ai/releases/latest/download/FloatingGeminiAI_Setup.exe)** and run it (installs to `%LOCALAPPDATA%\Programs\FloatingGeminiAI` with Desktop & Start Menu shortcuts, no admin required).
+2. Create a free API key at [Google AI Studio](https://aistudio.google.com/apikey).
+3. Open **Floating AI** → in the `⚙` Settings bar, paste your **API Key** and click **Save** (right next to the input box).
+4. Use it anywhere:
+   - **`Ctrl+Alt+G`**: Show / Hide & focus from anywhere on your PC. Pressing it while hidden opens a quick prompt (`Screen read? [ Select Area ] [ Full ] [ No ]`).
+   - **`Trans` Slider (`0%–100%`)**: Make the window as translucent or invisible as you want (`100%` = invisible; press `Ctrl+Alt+G` or use the tray icon to bring it back).
+   - **`Area` + `Watch`**: Drag-select any region of your screen. `OCRWorker` extracts text from that spot and `AnswerWorker` automatically answers it — and whenever the content in that region changes, it repeats automatically until you click **`Watch`** off.
+   - **`Update` (`⚙` Settings)**: One-click check & auto-download for newer GitHub Releases.
+
+---
+
+### B. Chrome / Edge / Brave Extension (`chrome-extension/`)
+
+#### Install in 30 Seconds (Any Chromium Browser)
+1. **[Download FloatingAI-ChromeExtension.zip](https://github.com/rawh00l/floating-ai/releases/latest/download/FloatingAI-ChromeExtension.zip)** and extract it to a folder (or use the `chrome-extension/` folder from this repo).
+2. Open `chrome://extensions` (or `edge://extensions`).
+3. Turn ON **Developer mode** (top-right toggle).
+4. Click **Load unpacked** and select the extracted folder (containing `manifest.json`).
+5. Click the **Floating AI** toolbar icon → paste your Gemini API key → click **Save**.
+6. Press **`Alt+Shift+G`** on any webpage (or click **Open Floating Overlay**) to toggle the draggable, resizable, `0%–100%` transparent floating widget inside that tab:
+   - **`Area`**: Drag-select any section of the webpage → OCR → Answer.
+   - **`Tab`**: Capture the visible tab screenshot → OCR → Answer.
+   - **`Text`**: Read highlighted text (or visible page text) instantly.
+
+#### Publishing to the Chrome Web Store (Public Store Listing)
+`FloatingAI-ChromeExtension.zip` is already Manifest V3 compliant with minimal permissions (`activeTab`, `scripting`, `storage`) and scoped `host_permissions` (`https://generativelanguage.googleapis.com/*`). To make it publicly installable by anyone from the Chrome Web Store:
+1. Open the [Chrome Web Store Developer Dashboard](https://chrome.google.com/webstore/devconsole) (requires a Google developer account).
+2. Click **New Item** and upload `FloatingAI-ChromeExtension.zip`.
+3. Fill in the store listing description, screenshots, and privacy justification:
+   - `activeTab` & `scripting`: Injects the floating assistant overlay and captures the active tab only when triggered by user click or `Alt+Shift+G`.
+   - `storage`: Stores the user's API key, model preference, and transparency slider value locally in `chrome.storage.local`.
+   - Single-purpose & data use: Only sends user prompts or user-captured tab/area images directly to `generativelanguage.googleapis.com` using the user's own API key.
+4. Submit for review.
+
+---
+
+## Run or Build from Source (Developers)
+
+Requires **Python 3.11+** on Windows (runtime uses Python standard library only):
 
 ```powershell
 git clone https://github.com/rawh00l/floating-ai.git
@@ -33,73 +88,23 @@ cd floating-ai
 python app.py
 ```
 
-Or double-click `Launch Floating AI.vbs` / `run.bat` to start without a console window.
-
----
-
-## Key Features
-
-- **Always on Top (`HWND_TOPMOST`):** Stays pinned above browsers, editors, and normal Windows apps even while you click or type in other windows.
-- **0% – 100% Transparency Slider:** Adjust opacity from completely solid (`0%` transparency) down to completely invisible (`100%` transparency). Pressing the global shortcut or clicking **Reset Transparency** in the system tray restores visibility anytime.
-- **Global Shortcut (`Ctrl+Alt+G`):** Show, hide, and focus the app from anywhere on your PC (customizable in `⚙` Settings).
-- **Single-Click Hide & System Tray:** Click **`Hide`** once to minimize to the background while keeping the global shortcut and system tray icon active.
-- **Shortcut Screen Prompt:** Opening from hidden state with `Ctrl+Alt+G` shows a quick inline prompt (`Screen read? [ Select Area ] [ Full ] [ No ]`) — type immediately or click `No` for normal chat.
-- **Region OCR + Continuous Auto-Watch (`Area` + `Watch`):**
-  1. Click **`Area`** (or **`Select Area`**) and drag over any region of your screen.
-  2. Dedicated **`OCRWorker`** extracts visible text from that spot.
-  3. Dedicated **`AnswerWorker`** automatically answers/solves the extracted text.
-  4. **`Watch`** monitors that region locally (`BitBlt` + fast strided pixel diff, zero API calls while idle) and automatically re-runs **OCR → Answer** whenever content in that spot changes, until you toggle **`Watch`** off.
-- **Automatic Model Discovery & Fallback:** Automatically queries `/v1beta/models` for the newest compatible Flash model (`auto` mode) and falls back seamlessly across available models on `404` / `429 (limit: 0)` / `503` / timeout.
-- **In-App Auto-Updater:** Open `⚙` Settings and click **`v1.0.0 • Update`** to check GitHub Releases and auto-download/install newer versions.
-
----
-
-## First-Time Setup Guide
-
-1. Launch **Floating AI** from Desktop or Start Menu (or press `Ctrl+Alt+G`).
-2. Get a free API key from [Google AI Studio](https://aistudio.google.com/apikey).
-3. In the top Settings (`⚙`) bar, paste your **API Key** and click **Save** (right next to the input box).
-4. Optional settings in `⚙`:
-   - **Model:** Leave on **`auto`** (recommended) or pick any compatible model from the dropdown.
-   - **Key:** Customize your global shortcut (e.g., `Ctrl+Alt+G`, `Ctrl+Shift+Space`, `F8`).
-   - **Start with Windows:** Keep the background shortcut ready after reboot (`--tray` silent start).
-5. Ask anything in the bottom box (`Enter` to send, `Shift+Enter` for newline), or use **`Area`** / **`Screen`** to read your screen.
-
----
-
-## Keyboard & UI Controls
-
-| Control | Action |
-| :--- | :--- |
-| **`Ctrl+Alt+G`** | Show / Hide & focus window from anywhere |
-| **`Trans` Slider (`0%`–`100%`)** | Adjust window transparency |
-| **`Hide`** | Single-click hide (keeps shortcut & tray active) |
-| **`×`** | Quit application completely |
-| **`Area`** | Drag-select a screen region for OCR + Auto-Watch |
-| **`Watch`** | Toggle continuous auto-OCR & answer on region change |
-| **`Screen`** | Read selected region (or full screen if no area is set) |
-| **`Copy` / `Clear`** | Copy last answer / clear chat & OCR dedup history |
-| **Bottom-right `◢`** | Drag to resize window (`300×170` minimum; prompt bar always stays visible) |
-
----
-
-## Building the Windows `.exe` Locally
+To build `FloatingGeminiAI_Setup.exe` and `FloatingAI-ChromeExtension.zip` locally:
 
 ```powershell
 python -m pip install -r requirements-dev.txt
 python make_icon.py
 python -m PyInstaller --noconfirm --clean --onedir --windowed --icon "app.ico" --add-data "app.ico;." --name "FloatingGeminiAI" "app.py"
 python -m PyInstaller --noconfirm --clean --onefile --windowed --icon "app.ico" --add-data "app.ico;." --add-data "dist\FloatingGeminiAI;FloatingGeminiAI" --name "FloatingGeminiAI_Setup" "installer.py"
+Compress-Archive -Path "chrome-extension\*" -DestinationPath "dist\FloatingAI-ChromeExtension.zip" -Force
 ```
-
-The final installer will be created at `dist\FloatingGeminiAI_Setup.exe`.
 
 ---
 
-## Privacy & Credentials
+## Privacy & Security
 
-- Your API key and settings are stored **locally only** in `%APPDATA%\FloatingGeminiAI\config.json` (never committed or transmitted anywhere except directly to `generativelanguage.googleapis.com` over HTTPS).
-- Screen captures stay in memory and are only sent to the API when you trigger `Screen`, `Area`, or `Watch` on a changed frame.
+- **Desktop App:** API keys and settings are stored **locally only** in `%APPDATA%\FloatingGeminiAI\config.json`.
+- **Browser Extension:** API keys and preferences are stored **locally only** in `chrome.storage.local`.
+- **No Middleman Server:** Requests go directly from your machine/browser to `https://generativelanguage.googleapis.com`.
 - `config.json`, `build/`, and `dist/` are excluded via `.gitignore`.
 
 ---

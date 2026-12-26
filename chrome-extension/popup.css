@@ -1,0 +1,133 @@
+* {
+  box-sizing: border-box;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+body {
+  margin: 0;
+  width: 310px;
+  background: #12141a;
+  color: #eef1f7;
+}
+
+.card {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.hdr {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.dot {
+  color: #6366f1;
+  font-size: 13px;
+}
+
+.title {
+  font-weight: 600;
+  font-size: 14px;
+  flex: 1;
+}
+
+.badge {
+  font-size: 11px;
+  color: #94a3b8;
+  background: #1c202a;
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+.btn {
+  background: #252a37;
+  color: #eef1f7;
+  border: none;
+  border-radius: 6px;
+  padding: 7px 11px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: #313849;
+}
+
+.btn-primary {
+  background: #6366f1;
+  color: #fff;
+  font-weight: 600;
+  padding: 9px 12px;
+}
+
+.btn-primary:hover {
+  background: #7578ff;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.field label {
+  font-size: 11px;
+  color: #94a3b8;
+}
+
+.row {
+  display: flex;
+  gap: 6px;
+}
+
+input[type="password"],
+select {
+  flex: 1;
+  min-width: 0;
+  background: #1c202a;
+  color: #eef1f7;
+  border: 1px solid #2a3040;
+  border-radius: 6px;
+  padding: 6px 8px;
+  font-size: 12px;
+  outline: none;
+}
+
+input[type="password"]:focus,
+select:focus {
+  border-color: #6366f1;
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: #6366f1;
+}
+
+.status {
+  font-size: 11px;
+  color: #94a3b8;
+  min-height: 15px;
+}
+
+.status.err {
+  color: #fca5a5;
+}
+
+.footer {
+  border-top: 1px solid #222736;
+  padding-top: 8px;
+  text-align: center;
+}
+
+.footer a {
+  color: #93c5fd;
+  font-size: 11px;
+  text-decoration: none;
+}
+
+.footer a:hover {
+  text-decoration: underline;
+}
