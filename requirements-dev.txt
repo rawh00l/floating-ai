@@ -1,0 +1,3 @@
+# Runtime requires zero external packages (Python 3.11+ standard library only).
+# PyInstaller is only needed to build Windows .exe installers.
+pyinstaller>=6.0
